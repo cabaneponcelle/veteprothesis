@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CanisFit 3D - Générateur de prothèses animales</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div>
+          <p class="badge">Prototype éthique · Impression 3D</p>
+          <h1>CanisFit 3D</h1>
+          <p>
+            Concevez une prothèse imprimable pour un animal ayant perdu un membre. Choisissez une race,
+            renseignez les dimensions et récupérez un fichier STL prêt à imprimer.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h2>Résultat instantané</h2>
+          <ul>
+            <li>Profil anatomique adapté</li>
+            <li>Personnalisation du membre</li>
+            <li>Export STL sécurisé</li>
+          </ul>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <h2>1. Informations de l'animal</h2>
+          <div class="grid">
+            <label>
+              Espèce
+              <select id="species">
+                <option value="chien" selected>Chien</option>
+                <option value="chat">Chat</option>
+                <option value="autre">Autre</option>
+              </select>
+            </label>
+            <label>
+              Race
+              <select id="breed">
+                <option value="berger-allemand">Berger allemand</option>
+                <option value="labrador">Labrador</option>
+                <option value="golden-retriever">Golden Retriever</option>
+                <option value="border-collie">Border Collie</option>
+                <option value="bulldog">Bouledogue</option>
+                <option value="autre">Autre</option>
+              </select>
+            </label>
+            <label>
+              Nom de l'animal
+              <input id="pet-name" type="text" placeholder="Ex: Lucky" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>2. Dimensions principales</h2>
+          <div class="grid">
+            <label>
+              Poids (kg)
+              <input id="weight" type="number" min="1" max="80" value="18" />
+            </label>
+            <label>
+              Hauteur au garrot (cm)
+              <input id="height" type="number" min="10" max="120" value="55" />
+            </label>
+            <label>
+              Longueur du membre sain (cm)
+              <input id="limb-length" type="number" min="5" max="70" value="32" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>3. Membre manquant</h2>
+          <div class="grid">
+            <label>
+              Membre concerné
+              <select id="limb">
+                <option value="avant-gauche">Avant gauche</option>
+                <option value="avant-droit">Avant droit</option>
+                <option value="arriere-gauche">Arrière gauche</option>
+                <option value="arriere-droit">Arrière droit</option>
+              </select>
+            </label>
+            <label>
+              Type d'appui
+              <select id="support">
+                <option value="plat">Patte plate</option>
+                <option value="arrondi">Arrondi</option>
+                <option value="pieds">Pattes segmentées</option>
+              </select>
+            </label>
+            <label>
+              Rigidité souhaitée
+              <select id="rigidity">
+                <option value="souple">Souple (TPU)</option>
+                <option value="standard">Standard (PLA)</option>
+                <option value="renforce">Renforcée (PETG)</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel output">
+          <div>
+            <h2>Prévisualisation</h2>
+            <p>
+              Le gabarit présenté est une approximation destinée à orienter la fabrication. Faites toujours
+              valider la prothèse par un vétérinaire et un spécialiste en orthopédie animale.
+            </p>
+            <div class="preview" id="preview">
+              <div class="preview-inner" id="preview-inner">
+                <span>STL généré</span>
+                <strong id="preview-dimensions">32 cm · 18 kg</strong>
+              </div>
+            </div>
+          </div>
+          <div class="summary" id="summary">
+            <h3>Fiche technique</h3>
+            <ul>
+              <li><strong>Animal :</strong> <span id="summary-animal">Chien</span></li>
+              <li><strong>Race :</strong> <span id="summary-breed">Berger allemand</span></li>
+              <li><strong>Membre :</strong> <span id="summary-limb">Avant gauche</span></li>
+              <li><strong>Hauteur :</strong> <span id="summary-height">55 cm</span></li>
+              <li><strong>Poids :</strong> <span id="summary-weight">18 kg</span></li>
+            </ul>
+            <button id="generate">Générer le fichier 3D</button>
+            <button id="download" class="secondary" disabled>Télécharger le STL</button>
+            <p class="note" id="download-note">Le fichier STL sera disponible après génération.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          CanisFit 3D est un prototype éducatif. Les mesures sont fournies à titre indicatif et ne remplacent
+          pas l'expertise d'un professionnel.
+        </p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
